@@ -1,0 +1,13 @@
+# 日志、报告、虚拟环境、敏感配置
+logs/
+allure-results/
+allure-report/
+report.xml
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# 本地敏感配置（密码、token 一律不进仓库）
+config/env.local.yaml
+.env

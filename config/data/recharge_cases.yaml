@@ -1,0 +1,22 @@
+# -*- coding: utf-8 -*-
+# 充值边界参数化数据：id 为中文可读标识，expected 为期望业务结果
+- id: 充值0.01元-最小值边界
+  amount: 0.01
+  expected_status: 200
+  expected_code: 0
+- id: 充值10000元-上限边界
+  amount: 10000
+  expected_status: 200
+  expected_code: 0
+- id: 充值0元-零值越界
+  amount: 0
+  expected_status: 422
+  expected_code: 422
+- id: 充值负数额-负数越界
+  amount: -1
+  expected_status: 422
+  expected_code: 422
+- id: 充值10000.01元-超上限越界
+  amount: 10000.01
+  expected_status: 422
+  expected_code: 422

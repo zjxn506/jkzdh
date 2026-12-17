@@ -1,0 +1,48 @@
+# -*- coding: utf-8 -*-
+# 权限矩阵：普通用户调用管理端写接口 / 管理端资源，期望一律 403「需要管理员权限」
+- id: 普通用户创建电影-POST_movies
+  method: POST
+  path: /movies
+  body: {title: 越权测试电影}
+- id: 普通用户修改电影-PUT_movies
+  method: PUT
+  path: /movies/1
+  body: {title: 越权测试电影}
+- id: 普通用户删除电影-DELETE_movies
+  method: DELETE
+  path: /movies/1
+- id: 普通用户创建影厅-POST_halls
+  method: POST
+  path: /halls
+  body: {name: 越权测试厅, rows: 5, cols: 5}
+- id: 普通用户修改影厅-PUT_halls
+  method: PUT
+  path: /halls/1
+  body: {name: 越权测试厅}
+- id: 普通用户删除影厅-DELETE_halls
+  method: DELETE
+  path: /halls/1
+- id: 普通用户创建场次-POST_sessions
+  method: POST
+  path: /sessions
+  body: {movie_id: 1, hall_id: 1, start_time: "2030-01-01T10:00:00", price: 40}
+- id: 普通用户修改场次-PUT_sessions
+  method: PUT
+  path: /sessions/1
+  body: {price: 40}
+- id: 普通用户删除场次-DELETE_sessions
+  method: DELETE
+  path: /sessions/1
+- id: 普通用户查看用户列表-GET_admin_users
+  method: GET
+  path: /admin/users
+- id: 普通用户查看订单管理-GET_admin_orders
+  method: GET
+  path: /admin/orders
+- id: 普通用户查看统计-GET_admin_stats
+  method: GET
+  path: /admin/stats/overview
+- id: 普通用户禁用用户-PATCH_admin_users
+  method: PATCH
+  path: /admin/users/1
+  body: {is_active: true}
