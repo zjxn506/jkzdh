@@ -1,4 +1,5 @@
 # 日志、报告、虚拟环境、敏感配置
+.idea/
 logs/
 allure-results/
 allure-report/
