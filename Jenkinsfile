@@ -11,12 +11,12 @@ pipeline {
         }
         stage('安装依赖') {
             steps {
-                sh 'pip install -r requirements.txt'
+                bat 'pip install -r requirements.txt'
             }
         }
         stage('运行测试') {
             steps {
-                sh 'pytest -v --alluredir=allure-results --junitxml=report.xml'
+                bat 'pytest -v --alluredir=allure-results --junitxml=report.xml'
             }
         }
         stage('生成报告') {

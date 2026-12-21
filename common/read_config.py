@@ -41,8 +41,3 @@ def load_yaml_data(name: str) -> list:
     with open(path, "r", encoding="utf-8") as f:
         data = yaml.safe_load(f)
     return data or []
-
-
-def test_password() -> str:
-    """测试账号密码：从环境变量注入，仓库不存明文（红线 H2）。"""
-    return os.environ.get("CINEFLOW_TEST_PASSWORD", "")

@@ -30,12 +30,6 @@ class HttpClient:
         self.session = requests.Session()
         self.session.headers["User-Agent"] = "cineflow-auto/1.0"
 
-    def _auth_headers(self, username: str = None, password: str = None):
-        """由 TokenManager 自动注入 Authorization 头。"""
-        if self.token_manager and username:
-            return self.token_manager.headers(username, password)
-        return {}
-
     def request(self, method: str, path: str, *, username: str = None, password: str = None,
                 auth: bool = True, **kwargs) -> requests.Response:
         """发请求并返回响应；连接类异常自动重试；请求/响应都记脱敏日志。"""
