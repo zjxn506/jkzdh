@@ -22,7 +22,7 @@ pipeline {
 
         stage('生成报告') {
             steps {
-                allure toolName: 'allure',
+                allure commandline: 'allure',
                        includeProperties: false,
                        jdk: '',
                        results: [[path: 'allure-results']]
