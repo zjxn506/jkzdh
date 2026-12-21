@@ -20,7 +20,7 @@ pipeline {
         }
         stage('生成报告') {
             steps {
-                allure includeProperties: false, jdk: '', results: [[path: 'allure-results']]
+                allure includeProperties: false, results: [[path: 'allure-results']]
             }
         }
         stage('归档产物') {
@@ -32,7 +32,6 @@ pipeline {
 
     post {
         always {
-            junit 'report.xml'
             cleanWs()
         }
         success {
