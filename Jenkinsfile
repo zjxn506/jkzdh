@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """接口自动化测试流水线：检出 -> 装依赖 -> 跑测试 -> 生成 Allure -> 归档。"""
 pipeline {
     agent any
